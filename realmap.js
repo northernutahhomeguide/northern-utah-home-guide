@@ -89,6 +89,10 @@
         map.on("mouseenter","town-dots",()=>{map.getCanvas().style.cursor="pointer";});
         map.on("mouseleave","town-dots",()=>{map.getCanvas().style.cursor="";});
         ready=true;wrap.classList.add("real");
+        // The box changes shape when the real map takes over (square on phones): refit the towns.
+        requestAnimationFrame(()=>{map.resize();map.fitBounds(bounds(),{padding:16,animate:false});});
+        // Credits start folded into the small (i) button instead of covering the map.
+        const ab=box.querySelector(".maplibregl-ctrl-attrib");if(ab){ab.classList.remove("maplibregl-compact-show");ab.removeAttribute("open");}
         const rs=document.getElementById("mapReset");
         if(rs){rs.hidden=false;rs.onclick=()=>{map.fitBounds(bounds(),{padding:16});};}
       });
