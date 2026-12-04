@@ -513,3 +513,14 @@ form .gok{margin:2px 0}
 .mapreset:hover{background:var(--hero)}
 .maphint{position:absolute;left:10px;bottom:8px;margin:0;font-size:.72rem;color:var(--muted);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:2px 8px;border-radius:999px;pointer-events:none}
 .mapwrap.zoomed .maphint{display:none}
+/* real map (v27): streets, highways and mountain shading; the dot map stays as the fallback */
+.realmap{position:absolute;inset:0;opacity:0;pointer-events:none;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.mapwrap.real .realmap{position:relative;inset:auto;aspect-ratio:4/3;opacity:1;pointer-events:auto;transition:opacity .4s}
+.mapwrap.real .map,.mapwrap.real .mapctl,.mapwrap.real .maphint{display:none}
+.mapwrap.real .mapreset[hidden]{display:block}
+.mapwrap .mapreset{z-index:3}
+.realmap .maplibregl-ctrl-group{border-radius:10px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.realmap .maplibregl-ctrl-group button{width:36px;height:36px}
+.realmap .maplibregl-ctrl-attrib{font-size:.68rem}
+.realmap .maplibregl-cooperative-gesture-screen{font-family:var(--body)}
+@media (max-width:600px){.mapwrap.real .realmap{aspect-ratio:1/1}}

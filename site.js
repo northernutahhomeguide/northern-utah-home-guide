@@ -50,6 +50,7 @@ async function copyText(text,statusEl,srcEl){
 if(document.getElementById("map")){
 let region="All", selected=store.get("town")||"Logan";
 if(!TOWNS.find(t=>t.name===selected)) selected="Logan";
+window.EXPLORER={get selected(){return selected},filtered:()=>filtered(),select:n=>select(n,false)};
 const chipsEl=$("regionChips");
 function renderChips(){
   chipsEl.innerHTML=[{key:"All",label:"All areas"}].concat(REGIONS).map(r=>
@@ -88,6 +89,7 @@ function renderMap(){
     return `<g class="t" data-t="${esc(t.name)}" tabindex="${on?0:-1}" role="button" aria-label="${esc(t.name)}" opacity="${on?1:.18}"><title>${esc(t.name)}</title><circle cx="${x}" cy="${y}" r="${(sel?8:5)/k}" fill="${regionColor(t.region)}" style="stroke-width:${(sel?2:1.5)/k}px" ${sel?'stroke="var(--ink)"':''}/>${sel||(names&&on)?`<text class="lbl${sel?"":" lbl-sm"}" x="${x+(sel?12:8)/k}" y="${y+4/k}" style="font-size:${(sel?11:10)/k}px;stroke-width:${3/k}px">${esc(t.name)}</text>`:""}</g>`}).join("");
   $("map").innerHTML=s;
   const w=$("map").parentElement;if(w&&w.classList.contains("mapwrap")){w.classList.toggle("zoomed",zoomed);$("mapReset").hidden=!zoomed;$("mapOut").disabled=!zoomed;$("mapIn").disabled=k>=7.9;}
+  if(window.onMapRender)window.onMapRender();
 }
 (function(){
   const svg=$("map");
