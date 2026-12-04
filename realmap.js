@@ -12,6 +12,8 @@
   const DEM="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
   const FONT=["Noto Sans Regular"], FONT_B=["Noto Sans Bold"];
   let map=null, ready=false;
+  // Extra room at the top so no town sits under the "Full map" button.
+  const PAD={top:54,bottom:16,left:16,right:16};
 
   function bounds(){
     let w=180,e=-180,s=90,n=-90;
@@ -58,7 +60,7 @@
     box.setAttribute("role","region");box.setAttribute("aria-label","Map of towns across northern Utah with roads and mountains");
     wrap.insertBefore(box,svg);
     fetch(STYLE).then(r=>r.json()).then(st=>{
-      map=new maplibregl.Map({container:box,style:trimStyle(st),bounds:bounds(),fitBoundsOptions:{padding:16},
+      map=new maplibregl.Map({container:box,style:trimStyle(st),bounds:bounds(),fitBoundsOptions:{padding:PAD},
         minZoom:6.5,maxZoom:15,maxBounds:[[-114.2,40.6],[-109.9,42.7]],
         cooperativeGestures:true,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,touchPitch:false});
       map.touchZoomRotate.disableRotation();
@@ -90,11 +92,11 @@
         map.on("mouseleave","town-dots",()=>{map.getCanvas().style.cursor="";});
         ready=true;wrap.classList.add("real");
         // The box changes shape when the real map takes over (square on phones): refit the towns.
-        requestAnimationFrame(()=>{map.resize();map.fitBounds(bounds(),{padding:16,animate:false});});
+        requestAnimationFrame(()=>{map.resize();map.fitBounds(bounds(),{padding:PAD,animate:false});});
         // Credits start folded into the small (i) button instead of covering the map.
         const ab=box.querySelector(".maplibregl-ctrl-attrib");if(ab){ab.classList.remove("maplibregl-compact-show");ab.removeAttribute("open");}
         const rs=document.getElementById("mapReset");
-        if(rs){rs.hidden=false;rs.onclick=()=>{map.fitBounds(bounds(),{padding:16});};}
+        if(rs){rs.hidden=false;rs.onclick=()=>{map.fitBounds(bounds(),{padding:PAD});};}
       });
       map.on("error",ev=>{if(!ready&&ev&&ev.error&&/style/i.test(String(ev.error.message||""))){box.remove();}});
     }).catch(()=>{box.remove();});
