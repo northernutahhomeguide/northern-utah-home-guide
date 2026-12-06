@@ -542,4 +542,11 @@ form .gok{margin:2px 0}
 .lmore{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;text-align:center;margin-top:28px}
 .lmore p{flex-basis:100%;margin:0}
 .lnote{margin-top:18px;text-align:center;max-width:80ch;margin-inline:auto}
-@media (max-width:420px){.subnav a{padding:5px 7px;font-size:.84rem}}
+@media (max-width:420px){.subnav .wrap{gap:0}.subnav a{padding:5px 6px;font-size:.8rem}}
+.lnear{display:grid;gap:8px;margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.88rem}
+.lnear .lk{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:1px}
+.lnear small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.lnear small a{color:inherit}
+.lchips{display:flex;flex-wrap:wrap;gap:6px}
+.lchips a{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;white-space:nowrap}
+.lchips a:hover{border-color:var(--gold);color:var(--olive)}
